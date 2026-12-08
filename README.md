@@ -4,7 +4,7 @@
 
 ---
 
-**Quizku** adalah aplikasi kuis pilihan ganda interaktif lintas platform berbasis **Flutter** yang dikembangkan oleh **XI PPLG A — SMK Negeri 3 Palu**. Aplikasi ini dirancang untuk melatih penguasaan mata pelajaran umum dan kejuruan PPLG tingkat **SMK Kelas XI** melalui antarmuka *pink pastel* minimalis yang tenang, responsif di perangkat Android maupun Web/Desktop, serta bebas elemen dekoratif berlebihan.
+**Quizku** adalah aplikasi kuis pilihan ganda interaktif Android berbasis **Flutter** yang dikembangkan oleh **XI PPLG A — SMK Negeri 3 Palu**. Aplikasi ini dirancang untuk melatih penguasaan mata pelajaran umum dan kejuruan PPLG tingkat **SMK Kelas XI** melalui antarmuka *pink pastel* minimalis yang tenang, nyaman dibaca di layar ponsel, serta bebas elemen dekoratif berlebihan.
 
 Seluruh proyek dibangun menggunakan arsitektur terpisah antara lapisan *domain* (model soal, repositori 30 soal terkurasi, dan mesin evaluator skor), *state management* (`ChangeNotifier`), dan antarmuka Material 3 dengan tipografi editorial lokal tanpa ketergantungan *package* eksternal yang berat.
 
@@ -23,7 +23,7 @@ Seluruh proyek dibangun menggunakan arsitektur terpisah antara lapisan *domain* 
 1. **Alur Kuis Interaktif & Jujur:** Mengelola perpindahan nomor soal, penguncian opsi setelah dijawab, pencocokan jawaban secara instan, serta fitur reset menyeluruh melalui tombol **Ulangi Kuis**.
 2. **Umpan Balik Edukatif Langsung:** Memberikan status **Jawaban Benar** atau **Jawaban Salah**, penanda huruf kunci jawaban yang tepat (`A`–`D`), dan pembahasan singkat agar pengguna langsung memahami konsep di balik setiap soal.
 3. **Arsitektur Bersih & Mudah Diuji:** Memisahkan lapisan logika murni (`domain`), pengelolaan *state* (`state`), dan tampilan (`ui`) agar mudah dipelihara, dijelaskan alur kerjanya, serta terverifikasi dengan *unit test* dan *widget test*.
-4. **Identitas Visual Sederhana & Responsif:** Menghadirkan tema *pink pastel* terbatas dengan ornamen sakura geometris lembut, animasi *Shared-Axis Motion*, *edge-to-edge status bar* transparan di Android, serta tata letak terpusat yang nyaman di layar ponsel maupun desktop.
+4. **Identitas Visual Sederhana & Nyaman di Ponsel:** Menghadirkan tema *pink pastel* terbatas dengan ornamen sakura geometris lembut, animasi *Shared-Axis Motion*, serta *edge-to-edge status bar* transparan yang menyatu dengan layar Android.
 
 ---
 
@@ -50,7 +50,7 @@ Seluruh proyek dibangun menggunakan arsitektur terpisah antara lapisan *domain* 
 - **State Management:** `ChangeNotifier` & `ListenableBuilder` bawaan Flutter
 - **Tipografi & Aset Lokal:** *Playfair Display* & *Plus Jakarta Sans* (`.ttf` lokal) + *CustomPainter* ornamen sakura & logo vektor SVG
 - **Pengujian:** `flutter_test` (*Unit Test* & *Widget Test*)
-- **Target Platform:** Android (APK Rilis + Adaptive Icon), Web, dan Windows
+- **Target Platform:** Android (APK Rilis + Adaptive Icon)
 
 ---
 
@@ -78,14 +78,12 @@ quizku/
 │   ├── state/
 │   │   └── quiz_controller.dart        # Pengelolaan alur soal, kunci jawaban, skor, & reset
 │   └── ui/
-│       ├── screens/quiz_screen.dart    # Shell responsif & Vertical Shared-Axis transitions
+│       ├── screens/quiz_screen.dart    # Shell layar & Vertical Shared-Axis transitions
 │       └── widgets/                    # Home, Question, AnswerOptionCard, Result, & SakuraBackdrop
 ├── test/
 │   ├── domain/                         # Unit test bank soal & QuizEvaluator
 │   ├── state/                          # Unit test QuizController
 │   └── ui/                             # Widget test alur penuh 30 soal & reset kuis
-├── web/                                # Konfigurasi Web, Favicon, & PWA Icons
-├── windows/                            # Konfigurasi Desktop Windows & App Icon
 ├── pubspec.yaml
 └── README.md
 ```
@@ -94,7 +92,7 @@ quizku/
 
 ## Cara Menjalankan & Membangun APK
 
-Pastikan **Flutter SDK** (dengan Dart `^3.13.7`) sudah terpasang di perangkat Anda.
+Pastikan **Flutter SDK** (dengan Dart `^3.13.7`) dan **Android SDK** sudah terpasang di perangkat Anda.
 
 1. *Clone* repositori dan masuk ke direktori proyek:
    ```bash
@@ -105,7 +103,7 @@ Pastikan **Flutter SDK** (dengan Dart `^3.13.7`) sudah terpasang di perangkat An
    ```bash
    flutter pub get
    ```
-3. Jalankan aplikasi di emulator, perangkat Android, atau browser:
+3. Jalankan aplikasi di emulator atau perangkat Android:
    ```bash
    flutter run
    ```
