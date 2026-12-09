@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FBF6F7",
-    "theme_color": "#C96881",
+    "theme_color": "#FBF6F7",
     "description": "Quizku — Aplikasi kuis pilihan ganda interaktif berbasis Flutter.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,

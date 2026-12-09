@@ -1,10 +1,10 @@
 # Quizku — Aplikasi Kuis Pilihan Ganda Interaktif
 
-**[Unduh APK (Releases)](https://github.com/XI-PPLG-A-SMK-Negeri-3-Palu/quisku/releases)** · **[Pratinjau](#pratinjau-tampilan)** · **[Fitur Utama](#fitur-utama)** · **[Struktur Folder](#struktur-folder)** · **[Cara Menjalankan](#cara-menjalankan--membangun-apk)** · **[Pedoman Kontribusi](#pedoman-singkat-kontribusi)**
+**[Buka Versi Web](https://xi-pplg-a-smk-negeri-3-palu.github.io/quisku/)** · **[Unduh APK (Releases)](https://github.com/XI-PPLG-A-SMK-Negeri-3-Palu/quisku/releases)** · **[Pratinjau](#pratinjau-tampilan)** · **[Fitur Utama](#fitur-utama)** · **[Struktur Folder](#struktur-folder)** · **[Cara Menjalankan](#cara-menjalankan--membangun)** · **[Pedoman Kontribusi](#pedoman-singkat-kontribusi)**
 
 ---
 
-**Quizku** adalah aplikasi kuis pilihan ganda interaktif Android berbasis **Flutter** yang dikembangkan oleh **XI PPLG A — SMK Negeri 3 Palu**. Aplikasi ini dirancang untuk melatih penguasaan mata pelajaran umum dan kejuruan PPLG tingkat **SMK Kelas XI** melalui antarmuka *pink pastel* minimalis yang tenang, nyaman dibaca di layar ponsel, serta bebas elemen dekoratif berlebihan.
+**Quizku** adalah aplikasi kuis pilihan ganda interaktif lintas platform (**Android** & **Web**) berbasis **Flutter** yang dikembangkan oleh **XI PPLG A — SMK Negeri 3 Palu**. Aplikasi ini dirancang untuk melatih penguasaan mata pelajaran umum dan kejuruan PPLG tingkat **SMK Kelas XI** melalui antarmuka *pink pastel* minimalis yang tenang, nyaman dibaca di layar ponsel maupun peramban (termasuk iOS Safari melalui *Add to Home Screen* / PWA), serta bebas elemen dekoratif berlebihan.
 
 Seluruh proyek dibangun menggunakan arsitektur terpisah antara lapisan *domain* (model soal, repositori 30 soal terkurasi, dan mesin evaluator skor), *state management* (`ChangeNotifier`), dan antarmuka Material 3 dengan tipografi editorial lokal tanpa ketergantungan *package* eksternal yang berat.
 
@@ -50,7 +50,7 @@ Seluruh proyek dibangun menggunakan arsitektur terpisah antara lapisan *domain* 
 - **State Management:** `ChangeNotifier` & `ListenableBuilder` bawaan Flutter
 - **Tipografi & Aset Lokal:** *Playfair Display* & *Plus Jakarta Sans* (`.ttf` lokal) + *CustomPainter* ornamen sakura & logo vektor SVG
 - **Pengujian:** `flutter_test` (*Unit Test* & *Widget Test*)
-- **Target Platform:** Android (APK Rilis + Adaptive Icon)
+- **Target Platform:** Android (APK Rilis + Adaptive Icon) & Web Statis (PWA via GitHub Pages)
 
 ---
 
@@ -58,6 +58,9 @@ Seluruh proyek dibangun menggunakan arsitektur terpisah antara lapisan *domain* 
 
 ```text
 quizku/
+├── .github/
+│   └── workflows/
+│       └── deploy-web.yml              # Otomatisasi build & deploy Web ke GitHub Pages
 ├── android/
 │   └── app/src/main/res/               # Konfigurasi Android, Adaptive Icon, & Edge-to-Edge Theme
 ├── assets/
@@ -84,15 +87,16 @@ quizku/
 │   ├── domain/                         # Unit test bank soal & QuizEvaluator
 │   ├── state/                          # Unit test QuizController
 │   └── ui/                             # Widget test alur penuh 30 soal & reset kuis
+├── web/                                # Konfigurasi Web statis, manifest PWA, favicon, & ikon
 ├── pubspec.yaml
 └── README.md
 ```
 
 ---
 
-## Cara Menjalankan & Membangun APK
+## Cara Menjalankan & Membangun
 
-Pastikan **Flutter SDK** (dengan Dart `^3.13.7`) dan **Android SDK** sudah terpasang di perangkat Anda.
+Pastikan **Flutter SDK** (dengan Dart `^3.13.7`) sudah terpasang (tambahkan **Android SDK** jika membangun APK Android).
 
 1. *Clone* repositori dan masuk ke direktori proyek:
    ```bash
@@ -103,20 +107,31 @@ Pastikan **Flutter SDK** (dengan Dart `^3.13.7`) dan **Android SDK** sudah terpa
    ```bash
    flutter pub get
    ```
-3. Jalankan aplikasi di emulator atau perangkat Android:
-   ```bash
-   flutter run
-   ```
+3. Jalankan aplikasi secara lokal:
+   - **Android (emulator / perangkat):**
+     ```bash
+     flutter run
+     ```
+   - **Web (peramban Chrome):**
+     ```bash
+     flutter run -d chrome
+     ```
 4. Jalankan analisis kode dan seluruh pengujian otomatis:
    ```bash
    flutter analyze
    flutter test
    ```
-5. Bangun file APK *release* untuk perangkat Android:
-   ```bash
-   flutter build apk --release
-   ```
-   File APK hasil build tersimpan di `build/app/outputs/flutter-apk/app-release.apk`. *(Opsional: untuk penandatanganan rilis resmi, sediakan `android/key.properties` dan berkas `.jks` secara lokal; keduanya otomatis diabaikan oleh `.gitignore`.)*
+5. Bangun versi *release*:
+   - **Android APK:**
+     ```bash
+     flutter build apk --release
+     ```
+     File APK hasil build tersimpan di `build/app/outputs/flutter-apk/app-release.apk`. *(Opsional: untuk penandatanganan rilis resmi, sediakan `android/key.properties` dan berkas `.jks` secara lokal; keduanya otomatis diabaikan oleh `.gitignore`.)*
+   - **Web Statis (GitHub Pages):**
+     ```bash
+     flutter build web --release --base-href "/quisku/"
+     ```
+     Berkas statis hasil build tersimpan di `build/web/`. Setiap pembaruan pada cabang `main` otomatis dibangun dan dipublikasikan ke **GitHub Pages** melalui `.github/workflows/deploy-web.yml`.
 
 ---
 
@@ -132,7 +147,8 @@ Kontribusi dan saran pengembangan sangat terbuka mengikuti standar kolaborasi or
 
 ## Informasi & Tautan
 
-- **Rilis APK:** [github.com/XI-PPLG-A-SMK-Negeri-3-Palu/quisku/releases](https://github.com/XI-PPLG-A-SMK-Negeri-3-Palu/quisku/releases)
+- **Versi Web (GitHub Pages):** [xi-pplg-a-smk-negeri-3-palu.github.io/quisku](https://xi-pplg-a-smk-negeri-3-palu.github.io/quisku/)
+- **Rilis APK (Android):** [github.com/XI-PPLG-A-SMK-Negeri-3-Palu/quisku/releases](https://github.com/XI-PPLG-A-SMK-Negeri-3-Palu/quisku/releases)
 - **Organisasi GitHub:** [github.com/XI-PPLG-A-SMK-Negeri-3-Palu](https://github.com/XI-PPLG-A-SMK-Negeri-3-Palu)
 - **Instagram Kelas:** [@xi_pplga](https://www.instagram.com/xi_pplga?jplx=ZDcwMmJ5bHJ3cmZt)
 - **Institusi:** [SMK Negeri 3 Palu](https://smkn3palu.sch.id/) — Program Keahlian Pengembangan Perangkat Lunak dan Gim (PPLG)
