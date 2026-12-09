@@ -29,7 +29,6 @@ void main() {
         );
         expect(find.text(questions[i].prompt), findsOneWidget);
 
-        // Jawab salah 6 soal pertama, benar 24 soal berikutnya -> skor 80 (Baik)
         final bool answerCorrectly = i >= 6;
         final int chosenIndex = answerCorrectly
             ? questions[i].correctIndex
@@ -53,16 +52,13 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      // Halaman ringkasan skor akhir (24 dari 30 benar -> skor 80 -> Baik)
       expect(find.text('RINGKASAN SKOR AKHIR · QUIZKU'), findsOneWidget);
       expect(find.byKey(const Key('result_score_value')), findsOneWidget);
       expect(find.text('80'), findsOneWidget);
       expect(find.text('Baik'), findsOneWidget);
 
-      // Pastikan jumlah Divider di TINJAUAN JAWABAN tepat 29 (hanya di antara 30 soal)
       expect(find.byType(Divider), findsNWidgets(29));
 
-      // Klik Ulangi Kuis -> kembali ke Soal 1 dari 30 tanpa umpan balik sebelumnya
       final Finder restartButton = find.byKey(const Key('restart_quiz_button'));
       await tester.ensureVisible(restartButton);
       await tester.tap(restartButton);

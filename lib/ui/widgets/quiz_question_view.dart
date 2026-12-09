@@ -137,8 +137,6 @@ class _QuizQuestionViewState extends State<QuizQuestionView> {
             },
           ),
           const SizedBox(height: 26),
-          // Horizontal Shared-Axis Transition: soal lama geser halus ke kiri & fade out,
-          // soal baru masuk halus dari kanan ke kiri & fade in.
           AnimatedSwitcher(
             duration: switchDuration,
             reverseDuration: switchDuration,

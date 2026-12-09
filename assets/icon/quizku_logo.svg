@@ -1,12 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <rect width="512" height="512" fill="#FBF6F7"/>
-  <!-- Editorial high-contrast O ring -->
   <path
     fill="#C96881"
     fill-rule="evenodd"
     d="M 244 108 A 126 130 0 1 0 244 368 A 126 130 0 1 0 244 108 Z M 244 133 A 78 105 0 1 1 244 343 A 78 105 0 1 1 244 133 Z"
   />
-  <!-- Curved sakura-petal Q tail (same Pastel Rose #C96881 with crisp canvas separation) -->
   <path
     d="M 268 308 C 296 310, 336 334, 368 366 C 384 382, 396 388, 404 388 C 392 406, 362 414, 330 398 C 296 380, 274 340, 268 308 Z"
     fill="#C96881"

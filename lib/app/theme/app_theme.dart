@@ -12,7 +12,6 @@ class AppMotion {
   static const Curve standard = Curves.easeOutCubic;
   static const Curve exit = Curves.easeInCubic;
 
-  /// Jarak geser mikro standar Material 3 Shared-Axis (~4-5%) agar halus & tidak lebay
   static const double verticalTravel = 0.045;
   static const double horizontalTravel = 0.055;
 }
@@ -20,7 +19,6 @@ class AppMotion {
 class AppColors {
   const AppColors._();
 
-  // Rosewater Sakura — Pink Pastel Terbatas (1 keluarga warna primer + netral hangat)
   static const Color canvas = Color(0xFFFBF6F7);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color blushWash = Color(0xFFF5E3E8);
@@ -30,12 +28,10 @@ class AppColors {
   static const Color primaryDeep = Color(0xFFB0546C);
   static const Color hairline = Color(0xFFE9DADF);
 
-  // Tinta Netral Hangat
   static const Color inkPrimary = Color(0xFF23181C);
   static const Color inkSecondary = Color(0xFF6F5C63);
   static const Color inkMuted = Color(0xFF96838A);
 
-  // Semantik Umpan Balik (hanya dipakai saat status Benar / Salah)
   static const Color success = Color(0xFF2B6A4A);
   static const Color successSoft = Color(0xFFEFF7F2);
   static const Color successBorder = Color(0xFFBDDCC8);

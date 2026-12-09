@@ -6,8 +6,6 @@ import '../../app/theme/app_theme.dart';
 
 enum SakuraBackdropDensity { home, subtle }
 
-/// Ornamen siluet bunga sakura geometris yang tenang dan minimalis:
-/// 5 kelopak halus tanpa lekukan rumit, tanpa lubang, dan tanpa garis tepi.
 class SakuraBackdrop extends StatelessWidget {
   const SakuraBackdrop({
     super.key,
@@ -37,7 +35,6 @@ class _SakuraPainter extends CustomPainter {
     final bool isHome = density == SakuraBackdropDensity.home;
 
     if (isHome) {
-      // Kanan atas: pasangan kuntum utama + sedang
       _drawSakuraBlossom(
         canvas: canvas,
         center: Offset(size.width - 20, 40),
@@ -57,7 +54,6 @@ class _SakuraPainter extends CustomPainter {
         centerColor: AppColors.sakuraCore.withValues(alpha: 0.42),
       );
 
-      // Kiri atas: satu kuntum kecil lembut sebagai penyeimbang ruang atas
       _drawSakuraBlossom(
         canvas: canvas,
         center: const Offset(34, 66),
@@ -68,7 +64,6 @@ class _SakuraPainter extends CustomPainter {
         centerColor: AppColors.sakuraCore.withValues(alpha: 0.38),
       );
 
-      // Kiri bawah: kuntum utama bawah + kuntum kecil pendamping
       _drawSakuraBlossom(
         canvas: canvas,
         center: Offset(22, size.height - 34),
@@ -88,7 +83,6 @@ class _SakuraPainter extends CustomPainter {
         centerColor: AppColors.sakuraCore.withValues(alpha: 0.38),
       );
 
-      // 3 kelopak sakura berjatuhan ringan di area kosong tepi kanvas
       _drawSinglePetal(
         canvas: canvas,
         center: Offset(size.width - 48, 152),
@@ -116,8 +110,6 @@ class _SakuraPainter extends CustomPainter {
       return;
     }
 
-    // Mode subtle untuk halaman Kuis & Ringkasan Skor Akhir:
-    // tetap serasi dengan Beranda, namun tenang di sudut tanpa menimpa teks.
     _drawSakuraBlossom(
       canvas: canvas,
       center: Offset(size.width - 14, 24),
@@ -210,8 +202,6 @@ class _SakuraPainter extends CustomPainter {
     canvas.restore();
   }
 
-  /// Kelopak tetes/oval simpel dengan ujung membulat lembut — tanpa lekukan tajam
-  /// atau celah berlubang sehingga tetap modern dan rapi di ukuran kecil maupun besar.
   Path _buildCleanPetalPath(double length, double width) {
     final double halfW = width / 2;
     return Path()

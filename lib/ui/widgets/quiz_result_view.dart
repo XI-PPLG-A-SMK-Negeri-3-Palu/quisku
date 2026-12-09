@@ -95,7 +95,6 @@ class _QuizResultViewState extends State<QuizResultView> {
             ),
           ),
           const SizedBox(height: 24),
-          // Metrik bersih menyatu langsung di atas kanvas (tanpa kotak putih maupun garis atas-bawah)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(
@@ -148,7 +147,6 @@ class _QuizResultViewState extends State<QuizResultView> {
           const SizedBox(height: 30),
           const Text('TINJAUAN JAWABAN', style: AppTypography.kicker),
           const SizedBox(height: 6),
-          // Garis pemisah hanya di antara soal (tidak ada di bawah judul maupun soal terakhir)
           for (int i = 0; i < summary.records.length; i++) ...<Widget>[
             _ReviewRow(number: i + 1, record: summary.records[i]),
             if (i < summary.records.length - 1)

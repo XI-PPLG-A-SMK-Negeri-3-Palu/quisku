@@ -4,7 +4,6 @@ import '../models/quiz_topic.dart';
 class QuestionRepository {
   const QuestionRepository._();
 
-  // 5 Soal Bahasa Indonesia — SMK Kelas XI
   static const List<QuizQuestion> _indonesianQuestions = <QuizQuestion>[
     QuizQuestion(
       id: 'bindo-1',
@@ -83,7 +82,6 @@ class QuestionRepository {
     ),
   ];
 
-  // 5 Soal Matematika — SMK Kelas XI
   static const List<QuizQuestion> _mathQuestions = <QuizQuestion>[
     QuizQuestion(
       id: 'mat-1',
@@ -137,7 +135,6 @@ class QuestionRepository {
     ),
   ];
 
-  // 5 Soal Bahasa Inggris — SMK Kelas XI
   static const List<QuizQuestion> _englishQuestions = <QuizQuestion>[
     QuizQuestion(
       id: 'bing-1',
@@ -201,7 +198,6 @@ class QuestionRepository {
     ),
   ];
 
-  // 5 Soal Kejuruan PPLG — Pemrograman Web (SMK Kelas XI)
   static const List<QuizQuestion> _pplgWebQuestions = <QuizQuestion>[
     QuizQuestion(
       id: 'web-1',
@@ -280,7 +276,6 @@ class QuestionRepository {
     ),
   ];
 
-  // 5 Soal Kejuruan PPLG — Basis Data (SMK Kelas XI)
   static const List<QuizQuestion> _pplgDatabaseQuestions = <QuizQuestion>[
     QuizQuestion(
       id: 'db-1',
@@ -354,7 +349,6 @@ class QuestionRepository {
     ),
   ];
 
-  // 5 Soal Kejuruan PPLG — Pengembangan Aplikasi & RPL (SMK Kelas XI)
   static const List<QuizQuestion> _pplgAppQuestions = <QuizQuestion>[
     QuizQuestion(
       id: 'app-1',
@@ -434,7 +428,6 @@ class QuestionRepository {
   ];
 
   static List<QuizQuestion> allQuestions() {
-    // Selang-seling seimbang: 1 Umum -> 1 PPLG selama 15 putaran = 30 soal
     final List<QuizQuestion> general = <QuizQuestion>[];
     final List<QuizQuestion> pplg = <QuizQuestion>[];
 

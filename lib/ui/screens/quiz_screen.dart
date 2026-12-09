@@ -76,8 +76,6 @@ class QuizScreen extends StatelessWidget {
                                   ? AppMotion.standard
                                   : AppMotion.exit,
                             );
-                            // Vertical Shared-Axis:
-                            // layar lama naik & fade out, layar baru muncul dari bawah & fade in
                             final Tween<Offset> slideTween = isIncoming
                                 ? Tween<Offset>(
                                     begin: const Offset(

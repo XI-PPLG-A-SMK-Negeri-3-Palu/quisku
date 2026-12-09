@@ -15,11 +15,9 @@ void main() {
       expect(controller.totalQuestions, equals(30));
       expect(controller.hasAnsweredCurrent, isFalse);
 
-      // Tidak bisa lanjut sebelum menjawab
       controller.nextQuestion();
       expect(controller.currentQuestionNumber, equals(1));
 
-      // Jawab benar soal 1, lalu coba ganti pilihan (harus terkunci)
       final int firstCorrect = controller.currentQuestion.correctIndex;
       final int firstWrong = (firstCorrect + 1) % 4;
       controller.submitAnswer(firstCorrect);
@@ -31,7 +29,6 @@ void main() {
       expect(controller.selectedOptionIndex, equals(firstCorrect));
       expect(controller.correctCount, equals(1));
 
-      // Selesaikan 29 soal berikutnya (6 salah, 23 benar -> total 24/30 = 80 = Baik)
       for (int i = 1; i < controller.totalQuestions; i++) {
         controller.nextQuestion();
         expect(controller.currentQuestionNumber, equals(i + 1));
@@ -50,7 +47,6 @@ void main() {
       expect(controller.summary.score, equals(80));
       expect(controller.summary.grade, equals(QuizGrade.good));
 
-      // Ulangi kuis harus mereset nomor soal, jawaban, dan skor ke awal
       controller.restartQuiz();
       expect(controller.stage, equals(QuizStage.active));
       expect(controller.currentIndex, equals(0));

@@ -44,11 +44,11 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Android Release Signing & APK output (never commit local credentials or binaries)
 /android/key.properties
 **/*.jks
 **/*.keystore
 /*.apk
+/*.pdf
 
 # Widget Preview related
 .widget_preview/
